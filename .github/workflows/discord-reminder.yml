@@ -1,0 +1,49 @@
+name: Discord Reminder
+
+on:
+  schedule:
+    # One cron per reminder in reminders.json, all UTC. The script sends the
+    # reminder whose time matches the cron that fired, so the two must agree.
+    - cron: "55 13 * * *" # arena-phase-1  @ 13:55 UTC
+    - cron: "0 14 * * *" # bear-1          @ 14:00 UTC
+    - cron: "25 15 * * *" # arena-phase-2  @ 15:25 UTC
+    - cron: "55 17 * * *" # bear-2          @ 17:55 UTC
+
+  # Lets you send a reminder on demand from the Actions tab.
+  workflow_dispatch:
+    inputs:
+      reminder:
+        description: "Name from reminders.json to send now (e.g. arena-phase-1)"
+        required: false
+        type: string
+      message:
+        description: "Custom message to send instead (wins over the name above)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# Do not stack runs if an earlier one is still going.
+concurrency:
+  group: discord-reminder
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send due reminder
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          REMINDER_CRON: ${{ github.event.schedule }}
+          REMINDER_NAME: ${{ inputs.reminder }}
+          REMINDER_MESSAGE: ${{ inputs.message }}
+        run: python scripts/discord_reminder.py

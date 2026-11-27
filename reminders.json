@@ -1,0 +1,26 @@
+[
+  {
+    "name": "arena-phase-1",
+    "time": "13:55",
+    "every_days": 1,
+    "message": "@everyone Arena phase 1 in 5 mins"
+  },
+  {
+    "name": "bear-1",
+    "time": "14:00",
+    "every_days": 2,
+    "message": "@everyone Bear1 \ud83d\udc3b in 5 mins"
+  },
+  {
+    "name": "arena-phase-2",
+    "time": "15:25",
+    "every_days": 1,
+    "message": "@everyone Arena phase 2 in 5 mins"
+  },
+  {
+    "name": "bear-2",
+    "time": "17:55",
+    "every_days": 2,
+    "message": "@everyone Bear2 \ud83d\udc3b in 5 mins"
+  }
+]
